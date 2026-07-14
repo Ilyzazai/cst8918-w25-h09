@@ -1,0 +1,22 @@
+# Terraform working directory
+.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Terraform plans
+tfplan
+*.tfplan
+
+# Local variables
+terraform.tfvars
+*.auto.tfvars
+
+# Kubernetes credentials
+kubeconfig
+*.kubeconfig
+
+# Logs and temporary files
+crash.log
+*.log

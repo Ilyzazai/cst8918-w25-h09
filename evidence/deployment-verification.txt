@@ -1,0 +1,57 @@
+CST8918 H09 - Deployment Verification
+Generated: Mon Jul 13 23:02:57 EDT 2026
+
+==============================
+Terraform Resources
+==============================
+azurerm_kubernetes_cluster.app
+azurerm_resource_group.app
+
+==============================
+AKS Nodes
+==============================
+NAME                              STATUS   ROLES    AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION     CONTAINER-RUNTIME
+aks-default-39718125-vmss000000   Ready    <none>   37m   v1.35.5   10.224.0.4    <none>        Ubuntu 24.04.4 LTS   6.8.0-1059-azure   containerd://2.3.2-1
+
+==============================
+Kubernetes Deployments
+==============================
+NAME              READY   UP-TO-DATE   AVAILABLE   AGE
+order-service     0/1     1            0           12m
+product-service   1/1     1            1           12m
+rabbitmq          1/1     1            1           12m
+store-front       1/1     1            1           12m
+
+==============================
+Kubernetes Pods
+==============================
+NAME                               READY   STATUS    RESTARTS       AGE
+order-service-5f5966bf67-77mc6     0/1     Error     4 (112s ago)   4m19s
+product-service-5cddf78f59-x2bx8   1/1     Running   0              4m19s
+rabbitmq-ffd857f58-x2knx           1/1     Running   0              12m
+store-front-5845f69cbd-gfj8x       1/1     Running   0              4m19s
+
+==============================
+Kubernetes Services
+==============================
+NAME              TYPE           CLUSTER-IP    EXTERNAL-IP     PORT(S)              AGE
+kubernetes        ClusterIP      10.0.0.1      <none>          443/TCP              38m
+order-service     ClusterIP      10.0.135.87   <none>          3000/TCP             12m
+product-service   ClusterIP      10.0.172.26   <none>          3002/TCP             12m
+rabbitmq          ClusterIP      10.0.98.168   <none>          5672/TCP,15672/TCP   12m
+store-front       LoadBalancer   10.0.86.50    20.116.236.87   80:30419/TCP         12m
+
+==============================
+Application HTTP Test
+==============================
+Application URL: http://20.116.236.87
+HTTP/1.1 200 OK
+Server: nginx/1.30.3
+Date: Tue, 14 Jul 2026 03:03:05 GMT
+Content-Type: text/html
+Content-Length: 443
+Last-Modified: Tue, 23 Jun 2026 21:38:32 GMT
+Connection: keep-alive
+ETag: "6a3afcd8-1bb"
+Accept-Ranges: bytes
+
